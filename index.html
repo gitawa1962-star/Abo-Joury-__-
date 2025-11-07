@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Abo Joury ⚡ كهربائي - تأسيس، تشطيب، صيانة</title>
+<meta name="description" content="Abo Joury - كهربائي محترف في تأسيس، تشطيب وصيانة. تواصل عبر واتساب أو هاتف." />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+  :root{
+    --gold: #FFD700;
+    --accent: #00FFFF;
+    --bg1: #0b3a57;
+    --bg2: #001029;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Cairo",sans-serif;
+    color:#fff;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    transition: background .9s linear;
+    overflow-x:hidden;
+  }
+
+  .wrap{max-width:1150px;margin:14px auto;padding:18px}
+
+  /* Welcome overlay */
+  #welcome {
+    position:fixed; inset:0; z-index:9999;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    background: rgba(0,0,0,0.88);
+    color:var(--gold); gap:10px; text-align:center; padding:20px;
+    animation: welcomeIn .45s ease;
+  }
+  #welcome h2{font-size:2rem; margin:0}
+  #welcome p{margin:0; color:#fff8; font-size:1rem}
+
+  @keyframes welcomeIn { from {opacity:0; transform:scale(.98)} to {opacity:1; transform:scale(1)} }
+
+  /* Header */
+  header{ text-align:center; padding:20px 8px 6px; position:relative; overflow:visible }
+  .profile {
+    width:200px; height:200px; border-radius:50%; object-fit:cover;
+    border:5px solid var(--gold); display:inline-block;
+    box-shadow:0 18px 60px rgba(255,215,0,0.16);
+    transition: transform .45s ease, filter .35s, box-shadow .45s;
+    animation: float 3s ease-in-out infinite;
+  }
+  .profile:hover{
+    transform: rotate(6deg) scale(1.04);
+    box-shadow:0 28px 90px rgba(255,215,0,0.26);
+    filter:brightness(1.03);
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  h1.brand{
+    font-size:2.6rem; margin:12px 0 6px; color:var(--gold);
+    display:inline-block; padding:6px 12px; border-radius:8px;
+    animation: wave 3s ease-in-out infinite, glowText 2s linear infinite alternate;
+    text-shadow: 0 8px 30px rgba(0,0,0,0.45);
+  }
+  @keyframes wave{
+    0%{transform:translateY(0)}
+    25%{transform:translateY(-6px)}
+    50%{transform:translateY(0)}
+    75%{transform:translateY(6px)}
+    100%{transform:translateY(0)}
+  }
+  @keyframes glowText {
+    0% { text-shadow:0 6px 18px rgba(255,215,0,0.12) }
+    100%{ text-shadow:0 14px 44px rgba(255,215,0,0.28) }
+  }
+
+  p.lead{ margin:0; color:#dff7ff; font-size:1.02rem; animation: floatText 4s linear infinite; }
+  @keyframes floatText { 0%{transform:translateY(0)}50%{transform:translateY(-4px)}100%{transform:translateY(0)} }
+
+  /* Contacts - image buttons */
+  .contact{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:20px 0 28px; align-items:center }
+  .iconBtn{
+    width:74px; height:74px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    box-shadow:0 12px 34px rgba(0,0,0,0.45);
+    cursor:pointer; border:2px solid rgba(255,255,255,0.02);
+    transition: transform .22s ease, box-shadow .35s ease, filter .25s;
+    position:relative; overflow:visible;
+  }
+  .iconBtn img{ width:60px; height:60px; object-fit:cover; border-radius:8px; display:block; transition: transform .35s ease; }
+  .iconBtn:hover img{ transform: scale(1.12) rotate(-4deg); }
+  .iconBtn:active{ transform:scale(.98) }
+  .iconBtn:focus{ outline:3px solid rgba(255,215,0,0.12) }
+
+  /* tooltip */
+  .tooltip{
+    position:absolute; bottom:110%; left:50%; transform:translateX(-50%) translateY(6px);
+    background: rgba(0,0,0,0.85); color:#fff; padding:8px 12px; border-radius:10px; font-size:0.86rem;
+    opacity:0; pointer-events:none; transition: all .22s ease; white-space:nowrap; box-shadow:0 8px 30px rgba(0,0,0,0.45);
+  }
+  .iconBtn:hover .tooltip, .iconBtn:focus .tooltip { opacity:1; transform:translateX(-50%) translateY(-6px) }
+
+  /* SERVICES */
+  h2.sectionTitle{ text-align:center; color:var(--accent); margin:18px 0; font-size:1.5rem; animation: pulseText 2s infinite; }
+  @keyframes pulseText { 0%{transform:scale(1)} 50%{transform:scale(1.02)} 100%{transform:scale(1)} }
+
+  .services{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; padding:12px }
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px; padding:12px; transition:transform .28s ease, box-shadow .28s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35); overflow:hidden;
+    animation: appear 1s ease;
+  }
+  @keyframes appear { from { opacity:0; transform:translateY(20px)} to {opacity:1; transform:translateY(0)} }
+  .card:hover{ transform:translateY(-8px); box-shadow:0 30px 80px rgba(0,0,0,0.5) }
+  .card img{ width:100%; height:170px; object-fit:cover; border-radius:10px; transition:transform .45s; }
+  .card img:hover{ transform:scale(1.04) rotate(.6deg) }
+  .card h3{ color:var(--gold); margin:10px 0 6px }
+  .card p{ margin:0; color:#d9eef6; line-height:1.5 }
+
+  /* Book button */
+  .bookWrap{ text-align:center; margin:28px 0 }
+  .bookBtn{
+    display:inline-block; padding:14px 28px; border-radius:999px; font-weight:800;
+    color:#000; background:linear-gradient(45deg,#ffcc33,#ff7e00);
+    box-shadow:0 14px 45px rgba(255,160,0,0.18); text-decoration:none; transition: transform .2s ease;
+    /* about*/
+}
+
+  .about {
+  width: 90%;
+  max-width: 800px;
+  margin: auto;
+  line-height: 1.8;
+  font-size: 1.3rem;
+  text-align: center;
+  padding: 20px;
+  border-radius: 15px;
+  cursor: default;
+
+  /* animation */
+  animation: fadeIn 2s ease-in, colorShift 6s infinite alternate, floatUpDown 4s ease-in-out infinite, textShadowPulse 3s infinite alternate;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #333;
+}
+
+/* Hover على النص كامل */
+.about:hover {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+  color: #fff;
+  transform: scale(1.05) rotate(-2deg);
+}
+
+/* Fade in from bottom */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating up and down */
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Smooth background color shift */
+@keyframes colorShift {
+  0% { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+  25% { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+  50% { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+  75% { background: linear-gradient(135deg, #fccb90, #d57eeb); }
+  100% { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+}
+
+/* Pulsing text shadow */
+@keyframes textShadowPulse {
+  0% { text-shadow: 0 0 5px #fff, 0 0 10px #ffd700; }
+  50% { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+  100% { text-shadow: 0 0 5px #fff, 0 0 10px #00ffff; }
+}
+
+  /* footer */
+  footer{ text-align:center; padding:18px; margin-top:12px; border-radius:8px;
+    background: linear-gradient(90deg,#FFD700,#fff8e6,#FFD700);
+    background-size:300% 100%; animation: footerMove 6s linear infinite; color:#111; font-weight:700;
+    box-shadow:0 12px 40px rgba(0,0,0,0.45);
+    margin-bottom:24px;
+  }
+  @keyframes footerMove{ 0%{background-position:0%} 50%{background-position:100%} 100%{background-position:0%} }
+
+  /* Spark visuals */
+  .spark {
+    position:absolute; width:120px; height:120px; left:50%; top:50%; transform:translate(-50%,-50%);
+    pointer-events:none; border-radius:50%; mix-blend-mode:screen; opacity:0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,200,0.38), rgba(255,255,200,0.12) 20%, rgba(255,255,255,0.02) 60%);
+    filter:blur(10px);
+  }
+  .spark.show { animation: sparkPop .6s ease forwards; opacity:1 }
+  @keyframes sparkPop {
+    0% { transform:translate(-50%,-50%) scale(.6); opacity:1; }
+    60% { transform:translate(-50%,-80%) scale(1.15); opacity:0.9; }
+    100% { transform:translate(-50%,-140%) scale(0.9); opacity:0; }
+  }
+
+  .bubbleSmall {
+    position:absolute; width:18px; height:18px; border-radius:50%; opacity:0; pointer-events:none;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  }
+  @keyframes bubbleRise { 0%{opacity:1; transform:translateY(0) scale(.8)} 100%{opacity:0; transform:translateY(-90px) scale(1.2)} }
+
+  /* respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *{ animation:none !important; transition:none !important }
+  }
+
+  /* responsive */
+  @media (max-width:640px){
+    .profile{ width:160px; height:160px }
+    .iconBtn{ width:60px; height:60px }
+    .iconBtn img{ width:46px; height:46px }
+    .bookBtn{ padding:12px 20px }
+  }
+</style>
+</head>
+<body>
+
+<!-- Welcome overlay -->
+<div id="welcome" role="dialog" aria-live="polite">
+  <h2>⚡ مرحبًا بك في موقع Abo Joury ⚡</h2>
+  <p>كهربائي محترف — تأسيس · تشطيب · صيانة — جاري التحميل</p>
+</div>
+
+<div class="wrap" id="root">
+
+  <header>
+    <!-- profile: try i.ibb.co direct pattern; fallback handled in JS too -->
+    <img id="profileImg" class="profile" src="https://i.ibb.co/ch4BXQRg/yourphoto.jpg" alt="Abo Joury"
+         onerror="this.onerror=null; this.src='https://i.ibb.co/B5TGCwcW/image1.jpg'">
+    <h1 class="brand" id="brandName">Abo Joury ⚡</h1>
+    <p class="lead">كهربائي محترف متخصص في أعمال التأسيس والتشطيب والصيانة للمباني السكنية والتجارية — دقة، أمان وضمان على الشغل.</p>
+  </header>
+
+  <!-- contact icons row (images as buttons that link) -->
+  <div class="contact" role="navigation" aria-label="تواصل">
+    <!-- WhatsApp -->
+    <a class="iconBtn" id="btn-wa" href="#" aria-label="واتساب" title="واتساب">
+      <img src="https://i.ibb.co/1YvQz12C/image2.jpg" alt="واتساب" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2017/01/06/19/15/electrician-1955310_1280.jpg'">
+      <div class="tooltip">جاهز تتواصل مع البشمهندس؟ 💬</div>
+    </a>
+
+    <!-- Call -->
+    <a class="iconBtn" id="btn-call" href="tel:01208440858" aria-label="اتصال" title="اتصال">
+      <img src="https://i.ibb.co/7JzvTpHm/image1.jpg" alt="اتصال" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2016/11/18/13/45/wire-1835303_1280.jpg'">
+      <div class="tooltip">هيكلمك فورًا 📞</div>
+    </a>
+
+    <!-- Facebook -->
+    <a class="iconBtn" id="btn-fb" href="https://www.facebook.com/abo.joury.949127" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
+      <img src="https://i.ibb.co/cKBB3Dth/image3.jpg" alt="فيسبوك" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2017/02/26/17/36/electrician-2097194_1280.jpg'">
+      <div class="tooltip">افتح صفحتنا وشوف الشغل 💡</div>
+    </a>
+  </div>
+
+  <!-- Services -->
+  <h2 class="sectionTitle">خدمات التأسيس والتشطيب والصيانة</h2>
+  <section class="services" aria-label="خدمات">
+    <article class="card">
+      <img src="https://i.ibb.co/xKwY95CQ/image3.jpg" alt="تأسيس" loading="lazy" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2017/02/26/17/36/electrician-2097194_1280.jpg'">
+      <h3>أعمال تأسيس كهربائي</h3>
+      <p>تنفيذ شبكات كهرباء متكاملة: مخططات، تمديدات، توصيل عدادات وفحص نهائي وفق معايير الأمن والسلامة.</p>
+    </article>
+
+    <article class="card">
+      <img src="https://i.ibb.co/Q395MDS3/image2.jpg" alt="تشطيب" loading="lazy" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2017/01/06/19/15/electrician-1955310_1280.jpg'">
+      <h3>تشطيبات كهربائية احترافية</h3>
+      <p>تركيب مفاتيح وبرايز، سبوت لايت، إضاءات زخرفية ولِيدات مع تنسيق كامل مع الديكور.</p>
+    </article>
+
+    <article class="card">
+      <img src="https://i.ibb.co/B5TGCwcW/image1.jpg" alt="لوحات" loading="lazy" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2016/11/18/13/45/wire-1835303_1280.jpg'">
+      <h3>لوحات وتوزيع وصيانة</h3>
+      <p>توريد وتركيب لوحات توزيع، قواطع حماية، اختبارات تحميل وفحص نهائي، وصيانة دورية بأنظمة موثوقة.</p>
+    </article>
+  </section>
+
+  <section style="margin:18px 0; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:10px;">
+    <h3 style="color:var(--gold); margin:6px 0;">نبذة احترافية عن الخدمات</h3>
+    <p style="color:#e8f8fb; line-height:1.7; margin:0;">
+      نقدم خدمات متكاملة في مجال الكهرباء بمواصفات مهنية: تصميم الدوائر، اختيار مواسير وأسلاك مناسبة، تركيب لوحات توزيع وآليات حماية، تنفيذ تشطيبات متوافقة مع التصميم الداخلي،
+      وإجراء اختبارات شاملة قبل التسليم. نلتزم بمواعيد التنفيذ ونوفر ضمانًا على الأعمال مع تقرير فني عند الطلب.
+    </p>
+  </section>
+  
+<div class="about">
+  <h2>من هو أبو جوري؟ ⚙️</h2>
+  <p>
+    
+    خبرة طويلة في تأسيس وتمديد شبكات الكهرباء في المنازل، الفلل، والمحال التجارية.  
+   <div>
+    <p>
+
+   
+    متخصص في صيانة الأعطال، توزيع الأحمال، تركيب الإضاءة الحديثة، اللوحات الذكية، وأنظمة الحماية. 
+        </p>
+   </div>
+   <div>
+    <p> أتعامل بأحدث الأدوات وأفضل الخامات لضمان أمان وجودة الخدمة.  </p>
+    </div>
+    <div>
+        <p> التشطيب على أعلى مستوى مع تنسيق مثالي للأسلاك والمفاتيح والسبوت لايت. </p>
+        </div>
+        <div>
+           <p> <i>الثقة والأمان هما شعار عملي، والالتزام في المواعيد هو أساس التعامل مع عملائي الكرام.</i> </p>
+        </div>
+  </p>
+</div>
+
+  <div class="bookWrap">
+    <div style="color:#e9f7fb; margin-bottom:8px; font-weight:700">تواصل الآن لحجز موعد أو للاستشارة</div>
+    <a class="bookBtn" id="bookBtn" href="#" role="button">⚡ احجز خدمتك الآن</a>
+  </div>
+
+  <footer>
+    📍 بورسعيد — 01208440858<br>
+    <small style="font-style:italic; color:#222">You're Safe with Abo Joury</small>
+  </footer>
+
+</div>
+
+<!-- sound (safe public source) -->
+<audio id="sparkAudio" src="https://actions.google.com/sounds/v1/electrical/electric_zap.ogg" preload="auto"></audio>
+
+<script>
+(function(){
+  // messages
+  const messages = {
+    wa: "السلام عليكم يا بشمهندس محمود ورحمة الله وبركاته",
+    hoverWa: "جاهز تتواصل مع البشمهندس؟ 💬",
+    call: "جاري الاتصال بالبشمهندس الآن 📞",
+    fb: "افتح صفحة فيسبوك وشاهد الأعمال 💡",
+    book: "تم إرسال طلب الحجز عبر الواتساب ⚡"
+  };
+
+  // elements
+  const welcome = document.getElementById('welcome');
+  const profileImg = document.getElementById('profileImg');
+  const brand = document.getElementById('brandName');
+  const sparkAudio = document.getElementById('sparkAudio');
+  const btnWa = document.getElementById('btn-wa');
+  const btnCall = document.getElementById('btn-call');
+  const btnFb = document.getElementById('btn-fb');
+  const bookBtn = document.getElementById('bookBtn');
+
+  // play spark sound safely
+  function playSpark(){
+    if(!sparkAudio) return;
+    try{ sparkAudio.currentTime = 0; sparkAudio.volume = 0.25; sparkAudio.play(); }catch(e){}
+  }
+
+  // visual effects function
+  function showEffects(target, text){
+    // spark
+    const s = document.createElement('div');
+    s.className = 'spark';
+    target.appendChild(s);
+    s.classList.add('show');
+
+    // bubbles
+    for(let i=0;i<2;i++){
+      const b = document.createElement('div');
+      b.className = 'bubbleSmall';
+      b.style.width = (10 + Math.random()*16) + 'px';
+      b.style.height = b.style.width;
+      b.style.left = (10 + Math.random()*70) + '%';
+      b.style.top = (6 + Math.random()*20) + 'px';
+      b.style.background = (i===0)?'#FFD700':'#00FFFF';
+      b.style.opacity = '1';
+      b.style.animation = 'bubbleRise 1s ease forwards';
+      target.appendChild(b);
+      setTimeout(()=>{ try{ b.remove(); }catch(e){} }, 1100);
+    }
+
+    // small tooltip-like toast
+    const t = document.createElement('div');
+    t.className = 'tooltip';
+    t.style.bottom = '115%';
+    t.style.left = '50%';
+    t.style.transform = 'translateX(-50%)';
+    t.style.opacity = '1';
+    t.style.pointerEvents = 'none';
+    t.textContent = text;
+    target.appendChild(t);
+    setTimeout(()=>{ try{ t.remove(); }catch(e){} }, 2000);
+
+    // remove spark
+    setTimeout(()=>{ try{ s.remove(); }catch(e){} }, 700);
+    playSpark();
+  }
+
+  // click helpers
+  const waMsg = encodeURIComponent(messages.wa);
+  const waLink = `https://wa.me/201208440858?text=${waMsg}`;
+
+  btnWa.addEventListener('click', function(e){
+    e.preventDefault();
+    showEffects(btnWa, messages.hoverWa);
+    setTimeout(()=> window.open(waLink, '_blank'), 420);
+  });
+  btnCall.addEventListener('click', function(e){
+    // tel link already set, but we show effects before actual navigation:
+    showEffects(btnCall, messages.call);
+    // slight delay to allow effect then trigger tel
+    setTimeout(()=> { window.location.href = 'tel:01208440858'; }, 420);
+  });
+  btnFb.addEventListener('click', function(e){
+    e.preventDefault();
+    showEffects(btnFb, messages.fb);
+    setTimeout(()=> window.open('https://www.facebook.com/abo.joury.949127', '_blank'), 420);
+  });
+
+  bookBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    showEffects(bookBtn, messages.book);
+    setTimeout(()=> window.open(waLink, '_blank'), 420);
+  });
+
+  // hover tooltip (keyboard)
+  document.querySelectorAll('.iconBtn').forEach(el=>{
+    el.addEventListener('keydown', (e)=> {
+      if(e.key==='Enter' || e.key===' ') { e.preventDefault(); el.click(); }
+    });
+  });
+
+  // hide welcome overlay after 2.2s
+  window.addEventListener('load', ()=> {
+    setTimeout(()=> {
+      try{ welcome.style.transition='opacity .45s ease'; welcome.style.opacity='0'; setTimeout(()=> welcome.remove(), 480); }catch(e){}
+    }, 2200);
+  });
+
+  // change background colors every second across many palettes
+  const palette = [
+    ['#0b3a57','#001029'],
+    ['#1a2a6c','#b21f1f'],
+    ['#283c86','#45a247'],
+    ['#2b5876','#4e4376'],
+    ['#4b134f','#1f4037'],
+    ['#0f0c29','#302b63'],
+    ['#15394b','#1b6ca8'],
+    ['#2c3e50','#4ca1af']
+  ];
+  let bgIndex = 0;
+  setInterval(()=> {
+    bgIndex = (bgIndex + 1) % palette.length;
+    const p = palette[bgIndex];
+    document.body.style.background = `linear-gradient(135deg, ${p[0]}, ${p[1]})`;
+  }, 1000);
+
+  // profile click mini-pulse
+  profileImg.addEventListener('click', ()=> {
+    profileImg.style.transform = 'rotate(6deg) scale(1.05)';
+    setTimeout(()=> profileImg.style.transform = '', 420);
+  });
+
+  // try-fix imgbb page -> direct i.ibb.co best effort
+  (function fixImgbb(){
+    try{
+      document.querySelectorAll('img').forEach(img=>{
+        if(img.src.includes('ibb.co') && !img.src.includes('i.ibb.co')){
+          const id = img.src.split('/').pop().split('?')[0];
+          // safe attempt - many imgbb uploads use id only; keep existing src if fails
+          img.src = `https://i.ibb.co/${id}/${id}.jpg`;
+        }
+      });
+    }catch(e){}
+  })();
+
+})();
+</script>
+</body>
+</html>
